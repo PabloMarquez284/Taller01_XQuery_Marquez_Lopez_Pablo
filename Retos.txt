@@ -1,0 +1,25 @@
+(:Reto 1:)
+for $var in //libro
+let $categoria := $var/@categoria,
+    $precio := $var/precio
+where $categoria = "programacion" and $precio > 30
+order by $categoria/titulo descending
+return
+<resultado>Título: {$var/titulo/text()} - Precio: {$var/precio/number()}€</resultado>
+
+
+(:Reto 3:)
+for $var in //libro
+let $novedad := "(¡Novedad!)",
+    $precio := $var/precio
+where
+return file:write()
+<!DOCTYPE html>
+<head>
+  <h1>Listado de Libros Actualizado</h1>
+</head>
+<body>
+  <ul>
+    <li>{$var/titulo/text()} <b>{$var publicacion > 2022}</b> - {$var/precio/number()}€</li>
+  </ul>
+</body>
